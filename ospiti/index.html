@@ -20,9 +20,10 @@
   --carta: #FFFDF6;
   --testo-soft: #4A5C70;
   --linea: rgba(201, 162, 74, 0.42);
+  --nav-h: 3.4rem;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
 body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   margin: 0;
   background: var(--calce);
@@ -35,10 +36,100 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
 }
 .pagina-ospiti-lucea img { max-width: 100%; height: auto; display: block; }
 .pagina-ospiti-lucea a { color: var(--blu); }
-.lucea-wrap {
-  max-width: 820px;
-  margin: 0 auto;
+
+/* —— Navigazione —— */
+.lucea-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--blu);
+  border-bottom: 1px solid var(--oro);
 }
+.lucea-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  min-height: var(--nav-h);
+}
+.nav-brand {
+  flex: 0 0 auto;
+  font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  color: var(--oro) !important;
+  line-height: 1;
+}
+.lucea-nav-links {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  gap: 0.15rem 0.85rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.lucea-nav-links::-webkit-scrollbar { display: none; }
+.nav-short { display: none; }
+@media (max-width: 1023px) {
+  :root { --nav-h: 4.7rem; }
+  .nav-desk { display: none; }
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
+  .lucea-nav-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.4rem 0.8rem 0.25rem;
+    gap: 0.1rem 0;
+    min-height: 0;
+  }
+  .nav-brand {
+    width: 100%;
+    text-align: center;
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+    padding-top: 0.1rem;
+  }
+  .lucea-nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 0 0.95rem;
+  }
+  .lucea-nav-links a {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    padding: 0.35rem 0 0.5rem;
+  }
+}
+.lucea-nav-links a {
+  flex: 0 0 auto;
+  font-family: Montserrat, sans-serif;
+  font-weight: 500;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  color: var(--calce) !important;
+  padding: 0.85rem 0;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+}
+.lucea-nav-links a:hover,
+.lucea-nav-links a:focus-visible {
+  color: var(--oro) !important;
+  outline: none;
+  border-bottom-color: var(--oro);
+}
+
+/* —— Hero —— */
 .lucea-hero {
   background: var(--blu);
   color: var(--calce);
@@ -73,6 +164,7 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   max-width: 820px;
   margin: 0 auto;
   padding-top: 2.6rem;
+  scroll-margin-top: var(--nav-h);
 }
 .lucea-section h2 {
   font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
@@ -82,12 +174,21 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   line-height: 1.15;
   color: var(--blu);
 }
+.sotto-sezione {
+  font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+  font-weight: 600;
+  font-size: 1.65rem;
+  margin: 2.1rem 0 0.3rem;
+  color: var(--blu);
+  line-height: 1.2;
+}
 .benvenuto {
   text-align: center;
   padding-top: 2.8rem;
   max-width: 640px;
   margin-left: auto;
   margin-right: auto;
+  scroll-margin-top: var(--nav-h);
 }
 .benvenuto h1 {
   font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
@@ -116,6 +217,12 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   margin: 1.15rem auto 0;
   color: var(--testo-soft);
   font-size: 0.95rem;
+}
+.intro-left {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
 }
 .passi {
   display: grid;
@@ -151,6 +258,7 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   display: flex;
   flex-direction: column;
 }
+.card-testo { flex: 1 1 auto; display: flex; flex-direction: column; }
 .card h3 {
   font-family: "Cormorant Garamond", serif;
   font-weight: 600;
@@ -170,6 +278,7 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   font-size: 0.95rem;
   flex: 1;
 }
+.card-acquisto { margin-top: auto; }
 .prezzo {
   font-family: "Cormorant Garamond", serif;
   font-weight: 600;
@@ -236,6 +345,9 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   border-color: #b8913e;
   outline: none;
 }
+
+/* —— QR e contatti —— */
+.blocco-finale { background: var(--calce); }
 .sezione-qr {
   margin-top: 2.8rem;
   background: var(--blu);
@@ -244,8 +356,16 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   text-align: center;
   border-top: 3px solid var(--oro);
   border-bottom: 3px solid var(--oro);
+  scroll-margin-top: var(--nav-h);
 }
-.sezione-qr h2 { color: var(--calce); }
+.sezione-qr h2 {
+  font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+  font-weight: 600;
+  font-size: clamp(1.85rem, 4vw, 2.35rem);
+  margin: 0 0 0.85rem;
+  line-height: 1.15;
+  color: var(--calce);
+}
 .sezione-qr .lead {
   max-width: 520px;
   margin: 0 auto 1.4rem;
@@ -282,6 +402,13 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   color: var(--calce);
   line-height: 1.55;
 }
+.sezione-contatti {
+  padding: 2.4rem 1.25rem 3.2rem;
+  scroll-margin-top: var(--nav-h);
+}
+.sezione-contatti .lucea-section {
+  padding-top: 0;
+}
 .contatti {
   list-style: none;
   padding: 0;
@@ -303,6 +430,15 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   text-transform: uppercase;
   color: var(--oro);
   padding-top: 0.3rem;
+}
+.contatti a {
+  color: var(--blu);
+  text-decoration: none;
+  border-bottom: 1px solid var(--oro);
+}
+.contatti a:hover, .contatti a:focus-visible {
+  color: var(--terracotta);
+  outline: none;
 }
 .segnaposto {
   display: inline-block;
@@ -349,16 +485,161 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   text-transform: uppercase;
   color: var(--testo-soft);
 }
+
+/* Tablet */
 @media (min-width: 700px) {
   .passi { grid-template-columns: 1fr 1fr 1fr; }
   .griglia-2 { grid-template-columns: 1fr 1fr; }
   .griglia-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .griglia-3 .azioni { flex-direction: column; }
+  .griglia-3 .btn { flex: 1 1 auto; }
   .lucea-hero { padding: 3.2rem 2rem 2.8rem; }
   .lucea-main { padding-left: 2rem; padding-right: 2rem; }
+  .sezione-contatti { padding-left: 2rem; padding-right: 2rem; }
   .contatti li { grid-template-columns: 9rem 1fr; }
+  .lucea-nav-inner { padding: 0 2rem; }
 }
 @media (max-width: 420px) {
   .contatti li { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
+/* Desktop esteso */
+@media (min-width: 1024px) {
+  .lucea-nav-inner {
+    padding: 0 2rem;
+  }
+  .lucea-nav-links {
+    justify-content: flex-end;
+    gap: 0 1.6rem;
+    overflow: visible;
+    mask-image: none;
+  }
+  .lucea-nav-links a { font-size: 0.66rem; letter-spacing: 0.16em; }
+
+  .hero-block {
+    background: var(--blu);
+    border-bottom: 3px solid var(--oro);
+    padding: 3.4rem 2rem 3.6rem;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-block .lucea-hero {
+    background: transparent;
+    border: 0;
+    text-align: left;
+    padding: 0;
+  }
+  .hero-block .lucea-hero .logo-hero {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 0 1.5rem;
+  }
+  .hero-block .benvenuto {
+    text-align: left;
+    padding: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .hero-block .benvenuto h1 {
+    color: var(--calce);
+    font-size: 2.7rem;
+    margin-bottom: 1.1rem;
+  }
+  .hero-block .benvenuto .riga {
+    color: var(--calce);
+    font-size: 1.1rem;
+  }
+  .hero-block .benvenuto .oro-line {
+    margin: 1.5rem 0 0;
+  }
+  .hero-block .benvenuto .intro-servizi {
+    text-align: left;
+    margin: 1.15rem 0 0;
+    max-width: 36em;
+    color: var(--tufo);
+  }
+
+  .lucea-section {
+    max-width: 1200px;
+    padding-top: 3.2rem;
+  }
+  .lucea-main {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 2rem;
+  }
+  .intro-servizi { max-width: 640px; }
+  .passi { gap: 1.25rem; }
+  .passo { padding: 1.4rem 1.35rem 1.45rem; }
+
+  .griglia { gap: 1.25rem; }
+  .griglia-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .griglia-tour {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+  .griglia-tour .card {
+    padding: 1.75rem 1.65rem 1.5rem;
+  }
+  .griglia-tour .card h3 { font-size: 1.7rem; }
+
+  .card-featured {
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 2rem 2.2rem 1.7rem;
+  }
+  .card-featured .desc { margin-bottom: 0; }
+
+  .blocco-finale {
+    background: linear-gradient(to right, var(--blu) 50%, var(--calce) 50%);
+    border-top: 3px solid var(--oro);
+    border-bottom: 3px solid var(--oro);
+  }
+  .finale-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .sezione-qr {
+    margin: 0;
+    border: 0;
+    text-align: left;
+    padding: 3.2rem 3.2rem 3.2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sezione-qr .lead {
+    margin: 0 0 1.4rem;
+    max-width: none;
+  }
+  .sezione-qr .qr-frame {
+    margin: 0 0 1.2rem;
+  }
+  .sezione-qr .avviso-qr {
+    margin: 0;
+    max-width: none;
+  }
+  .sezione-contatti {
+    padding: 3.2rem 2rem 3.2rem 3.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sezione-contatti .lucea-section {
+    max-width: none;
+    margin: 0;
+  }
 }
 /* FINE STYLES EMBED */
 </style>
@@ -367,22 +648,40 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
 <!-- INIZIO MARKUP EMBED CARRD -->
 <div class="pagina-ospiti-lucea">
 
-<header class="lucea-hero">
-  <img class="logo-hero" src="data:image/png;base64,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" width="900" height="142" alt="Hotel Lucea, Napoli. Slogan: Dove Napoli si accende.">
-  <p class="kicker">Pagina per gli ospiti</p>
-  <p class="subslogan">I servizi della casa, alla tua ora.</p>
-</header>
+<nav class="lucea-nav" aria-label="Sezioni della pagina">
+  <div class="lucea-nav-inner">
+    <a class="nav-brand" href="#benvenuto">Lucea</a>
+    <div class="lucea-nav-links">
+      <a class="nav-desk" href="#benvenuto">Benvenuto</a>
+      <a href="#come-prenotare"><span class="nav-full">Come prenotare</span><span class="nav-short">Prenota</span></a>
+      <a href="#servizi">Servizi</a>
+      <a href="#tour">Tour</a>
+      <a href="#pagamenti"><span class="nav-full">Paga in reception</span><span class="nav-short">Paga</span></a>
+      <a href="#contatti">Contatti</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-block">
+  <div class="hero-inner">
+    <header class="lucea-hero">
+      <img class="logo-hero" src="data:image/png;base64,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" width="900" height="142" alt="Hotel Lucea, Napoli. Slogan: Dove Napoli si accende.">
+      <p class="kicker">Pagina per gli ospiti</p>
+      <p class="subslogan">I servizi della casa, alla tua ora.</p>
+    </header>
+
+    <section class="benvenuto" id="benvenuto">
+      <p class="kicker">Benvenuto</p>
+      <h1>Benvenuto a Hotel Lucea.</h1>
+      <p class="riga">La casa è pronta e la luce è già accesa per te.</p>
+      <p class="riga">Da questa pagina prenoti e paghi i servizi che desideri, con un gesto.</p>
+      <hr class="oro-line">
+      <p class="intro-servizi">Colazione, un tour, un cuscino in più, un transfer: tutto ciò che rende il soggiorno più lieve, organizzato dalla reception e pagabile con Satispay.</p>
+    </section>
+  </div>
+</div>
 
 <main class="lucea-main">
-  <section class="lucea-section benvenuto" id="benvenuto">
-    <p class="kicker">Benvenuto</p>
-    <h1>Benvenuto a Hotel Lucea.</h1>
-    <p class="riga">La casa è pronta e la luce è già accesa per te.</p>
-    <p class="riga">Da questa pagina prenoti e paghi i servizi che desideri, con un gesto.</p>
-    <hr class="oro-line">
-    <p class="intro-servizi">Colazione, un tour, un cuscino in più, un transfer: tutto ciò che rende il soggiorno più lieve, organizzato dalla reception e pagabile con Satispay.</p>
-  </section>
-
   <section class="lucea-section" id="come-prenotare">
     <p class="kicker">In tre passi</p>
     <h2>Come prenotare</h2>
@@ -408,179 +707,228 @@ body.pagina-ospiti-lucea, .pagina-ospiti-lucea {
   <section class="lucea-section" id="servizi">
     <p class="kicker">La casa, per te</p>
     <h2>Servizi prenotabili</h2>
-    <p class="intro-servizi" style="text-align:left;margin-left:0;">I prezzi e gli orari qui indicati sono <strong>indicativi</strong> e vanno sempre confermati in reception prima del pagamento.</p>
+    <p class="intro-servizi intro-left">I prezzi e gli orari qui indicati sono <strong>indicativi</strong> e vanno sempre confermati in reception prima del pagamento.</p>
 
     <div class="griglia" style="margin-top:1.5rem;">
-      <article class="card" id="colazione">
-        <h3>Colazione</h3>
-        <p class="meta">Orario: <span class="segnaposto">[ORARI COLAZIONE]</span><span class="nota-proposta">Proposta da confermare: tutti i giorni, 07:30–10:30.</span></p>
-        <p class="desc">Dolce e salato, caffè napoletano e una luce lenta sul mattino. La colazione si prenota entro la sera precedente, salvo diversa indicazione della reception.</p>
-        <p class="prezzo">15&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20la%20colazione.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/colazione" rel="noopener">Paga con Satispay</a>
+      <article class="card card-featured" id="colazione">
+        <div class="card-testo">
+          <h3>Colazione</h3>
+          <p class="meta">Orario: <span class="segnaposto">[ORARI COLAZIONE]</span><span class="nota-proposta">Proposta da confermare: tutti i giorni, 07:30–10:30.</span></p>
+          <p class="desc">Dolce e salato, caffè napoletano e una luce lenta sul mattino. La colazione si prenota entro la sera precedente, salvo diversa indicazione della reception.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">15&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20la%20colazione.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/colazione" rel="noopener">Paga con Satispay</a>
+          </div>
         </div>
       </article>
     </div>
 
-    <h3 class="sotto-sezione" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.65rem;margin:2.1rem 0 0.3rem;">Tour guidati</h3>
-    <p class="fine-print" style="margin-top:0.2rem;">Partenze e durate sono indicative. I tour si attivano su prenotazione, in base alla disponibilità delle guide partner. Salvo diversa indicazione, gli ingressi a monumenti e parchi sono specificati sotto ogni proposta.</p>
-    <div class="griglia griglia-2">
-      <article class="card" id="tour-centro-storico">
-        <h3>Centro storico e Napoli Sotterranea</h3>
-        <p class="meta">Partenze indicative: 09:30 e 15:00 · Durata circa 3,5 ore</p>
-        <p class="desc">Vicoli, chiese e il sottosuolo della città: un itinerario per leggere Napoli in superficie e in profondità. Include guida e, in via indicativa, l’ingresso a Napoli Sotterranea.</p>
-        <p class="prezzo">70&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20Centro%20storico%20e%20Napoli%20Sotterranea.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-centro-storico" rel="noopener">Paga con Satispay</a>
-        </div>
-      </article>
-      <article class="card" id="tour-pompei">
-        <h3>Pompei</h3>
-        <p class="meta">Partenza indicativa: 08:30 · Durata circa 6,5 ore</p>
-        <p class="desc">Le strade e le case della città antica, con trasferimento e guida. L’ingresso al Parco Archeologico di Pompei non è incluso nel prezzo indicativo e si conferma in reception.</p>
-        <p class="prezzo">110&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20di%20Pompei.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-pompei" rel="noopener">Paga con Satispay</a>
-        </div>
-      </article>
-      <article class="card" id="tour-vesuvio">
-        <h3>Vesuvio</h3>
-        <p class="meta">Partenza indicativa: 09:00 · Durata circa 4,5 ore</p>
-        <p class="desc">Salita al cratere e lo sguardo sul Golfo. Include trasferimento e accompagnamento. L’ingresso al Parco Nazionale del Vesuvio non è incluso nel prezzo indicativo.</p>
-        <p class="prezzo">75&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20del%20Vesuvio.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-vesuvio" rel="noopener">Paga con Satispay</a>
-        </div>
-      </article>
-      <article class="card" id="tour-costiera">
-        <h3>Costiera Amalfitana</h3>
-        <p class="meta">Partenza indicativa: 08:00 · Giornata intera, circa 8–9 ore</p>
-        <p class="desc">La costa che accende il giorno: belvedere, borghi e mare. Proposta indicativa per un minimo di due persone. Il pranzo non è incluso.</p>
-        <p class="prezzo">145&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo · min. 2 persone</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20della%20Costiera%20Amalfitana.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-costiera" rel="noopener">Paga con Satispay</a>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="sotto-sezione" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.65rem;margin:2.1rem 0 0;">Comfort in camera</h3>
+    <h3 class="sotto-sezione">Comfort in camera</h3>
     <div class="griglia griglia-3">
       <article class="card" id="pulizia-extra">
-        <h3>Pulizia extra</h3>
-        <p class="desc">Un riassetto straordinario della camera, oltre al servizio ordinario, quando desideri ritrovare ordine e luce a metà soggiorno.</p>
-        <p class="prezzo">35&nbsp;€ <span class="unita">a camera</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20una%20pulizia%20extra%20della%20camera.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/pulizia-extra" rel="noopener">Paga con Satispay</a>
+        <div class="card-testo">
+          <h3>Pulizia extra</h3>
+          <p class="desc">Un riassetto straordinario della camera, oltre al servizio ordinario, quando desideri ritrovare ordine e luce a metà soggiorno.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">35&nbsp;€ <span class="unita">a camera</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20una%20pulizia%20extra%20della%20camera.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/pulizia-extra" rel="noopener">Paga con Satispay</a>
+          </div>
         </div>
       </article>
       <article class="card" id="cuscino-extra">
-        <h3>Cuscino extra</h3>
-        <p class="desc">Un cuscino in più, consegnato in camera su richiesta, per un riposo su misura.</p>
-        <p class="prezzo">10&nbsp;€ <span class="unita">a richiesta</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20richiedere%20un%20cuscino%20extra.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/cuscino-extra" rel="noopener">Paga con Satispay</a>
+        <div class="card-testo">
+          <h3>Cuscino extra</h3>
+          <p class="desc">Un cuscino in più, consegnato in camera su richiesta, per un riposo su misura.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">10&nbsp;€ <span class="unita">a richiesta</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20richiedere%20un%20cuscino%20extra.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/cuscino-extra" rel="noopener">Paga con Satispay</a>
+          </div>
         </div>
       </article>
       <article class="card" id="coperta-extra">
-        <h3>Coperta extra</h3>
-        <p class="desc">Una coperta o un plaid aggiuntivo, per le sere più fresche o per chi ama un letto più avvolgente.</p>
-        <p class="prezzo">15&nbsp;€ <span class="unita">a richiesta</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20richiedere%20una%20coperta%20extra.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/coperta-extra" rel="noopener">Paga con Satispay</a>
+        <div class="card-testo">
+          <h3>Coperta extra</h3>
+          <p class="desc">Una coperta o un plaid aggiuntivo, per le sere più fresche o per chi ama un letto più avvolgente.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">15&nbsp;€ <span class="unita">a richiesta</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20richiedere%20una%20coperta%20extra.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/coperta-extra" rel="noopener">Paga con Satispay</a>
+          </div>
         </div>
       </article>
     </div>
 
-    <h3 class="sotto-sezione" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.65rem;margin:2.1rem 0 0;">Taxi e transfer</h3>
+    <h3 class="sotto-sezione">Taxi e transfer</h3>
     <p class="fine-print" style="margin-top:0.2rem;">Importi indicativi per un trasferimento privato, auto fino a 3–4 persone con bagagli. Orario e direzione (arrivo o partenza) si confermano in prenotazione. Supplementi possibili in fascia notturna, nei giorni festivi o per attese prolungate.</p>
     <div class="griglia griglia-3">
       <article class="card" id="transfer-capodichino">
-        <h3>Aeroporto Capodichino</h3>
-        <p class="meta">Napoli-Capodichino (NAP) · circa 20–30 minuti, in base al traffico</p>
-        <p class="desc">Transfer privato da o per l’aeroporto, con autista all’orario concordato.</p>
-        <p class="prezzo">30&nbsp;€ <span class="unita">a corsa</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20un%20transfer%20da/per%20l%27Aeroporto%20di%20Napoli-Capodichino.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/transfer-capodichino" rel="noopener">Paga con Satispay</a>
+        <div class="card-testo">
+          <h3>Aeroporto Capodichino</h3>
+          <p class="meta">Napoli-Capodichino (NAP) · circa 20–30 minuti, in base al traffico</p>
+          <p class="desc">Transfer privato da o per l’aeroporto, con autista all’orario concordato.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">30&nbsp;€ <span class="unita">a corsa</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20un%20transfer%20da/per%20l%27Aeroporto%20di%20Napoli-Capodichino.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/transfer-capodichino" rel="noopener">Paga con Satispay</a>
+          </div>
         </div>
       </article>
       <article class="card" id="transfer-stazione">
-        <h3>Stazione Centrale</h3>
-        <p class="meta">Piazza Garibaldi · circa 10–20 minuti, in base al traffico</p>
-        <p class="desc">Transfer privato da o per la Stazione Centrale di Napoli.</p>
-        <p class="prezzo">18&nbsp;€ <span class="unita">a corsa</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20un%20transfer%20da/per%20la%20Stazione%20Centrale.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/transfer-stazione" rel="noopener">Paga con Satispay</a>
+        <div class="card-testo">
+          <h3>Stazione Centrale</h3>
+          <p class="meta">Piazza Garibaldi · circa 10–20 minuti, in base al traffico</p>
+          <p class="desc">Transfer privato da o per la Stazione Centrale di Napoli.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">18&nbsp;€ <span class="unita">a corsa</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20un%20transfer%20da/per%20la%20Stazione%20Centrale.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/transfer-stazione" rel="noopener">Paga con Satispay</a>
+          </div>
         </div>
       </article>
       <article class="card" id="transfer-porto">
-        <h3>Porto · Molo Beverello</h3>
-        <p class="meta">Molo Beverello / terminal aliscafi · circa 10–20 minuti</p>
-        <p class="desc">Transfer privato da o per il porto, comodo per aliscafi e traghetti.</p>
-        <p class="prezzo">20&nbsp;€ <span class="unita">a corsa</span><span class="badge-indicativo">Prezzo indicativo</span></p>
-        <div class="azioni">
-          <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20un%20transfer%20da/per%20il%20Porto%20%28Molo%20Beverello%29.">Prenota</a>
-          <a class="btn btn-paga" href="https://satispay.me/hotellucea/transfer-porto" rel="noopener">Paga con Satispay</a>
+        <div class="card-testo">
+          <h3>Porto · Molo Beverello</h3>
+          <p class="meta">Molo Beverello / terminal aliscafi · circa 10–20 minuti</p>
+          <p class="desc">Transfer privato da o per il porto, comodo per aliscafi e traghetti.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">20&nbsp;€ <span class="unita">a corsa</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20un%20transfer%20da/per%20il%20Porto%20%28Molo%20Beverello%29.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/transfer-porto" rel="noopener">Paga con Satispay</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lucea-section" id="tour">
+    <p class="kicker">La città, con noi</p>
+    <h2>Tour guidati</h2>
+    <p class="intro-servizi intro-left">Partenze e durate sono indicative. I tour si attivano su prenotazione, in base alla disponibilità delle guide partner. Salvo diversa indicazione, gli ingressi a monumenti e parchi sono specificati sotto ogni proposta.</p>
+    <div class="griglia griglia-2 griglia-tour">
+      <article class="card" id="tour-centro-storico">
+        <div class="card-testo">
+          <h3>Centro storico e Napoli Sotterranea</h3>
+          <p class="meta">Partenze indicative: 09:30 e 15:00 · Durata circa 3,5 ore</p>
+          <p class="desc">Vicoli, chiese e il sottosuolo della città: un itinerario per leggere Napoli in superficie e in profondità. Include guida e, in via indicativa, l’ingresso a Napoli Sotterranea.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">70&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20Centro%20storico%20e%20Napoli%20Sotterranea.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-centro-storico" rel="noopener">Paga con Satispay</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="tour-pompei">
+        <div class="card-testo">
+          <h3>Pompei</h3>
+          <p class="meta">Partenza indicativa: 08:30 · Durata circa 6,5 ore</p>
+          <p class="desc">Le strade e le case della città antica, con trasferimento e guida. L’ingresso al Parco Archeologico di Pompei non è incluso nel prezzo indicativo e si conferma in reception.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">110&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20di%20Pompei.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-pompei" rel="noopener">Paga con Satispay</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="tour-vesuvio">
+        <div class="card-testo">
+          <h3>Vesuvio</h3>
+          <p class="meta">Partenza indicativa: 09:00 · Durata circa 4,5 ore</p>
+          <p class="desc">Salita al cratere e lo sguardo sul Golfo. Include trasferimento e accompagnamento. L’ingresso al Parco Nazionale del Vesuvio non è incluso nel prezzo indicativo.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">75&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20del%20Vesuvio.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-vesuvio" rel="noopener">Paga con Satispay</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="tour-costiera">
+        <div class="card-testo">
+          <h3>Costiera Amalfitana</h3>
+          <p class="meta">Partenza indicativa: 08:00 · Giornata intera, circa 8–9 ore</p>
+          <p class="desc">La costa che accende il giorno: belvedere, borghi e mare. Proposta indicativa per un minimo di due persone. Il pranzo non è incluso.</p>
+        </div>
+        <div class="card-acquisto">
+          <p class="prezzo">145&nbsp;€ <span class="unita">a persona</span><span class="badge-indicativo">Prezzo indicativo · min. 2 persone</span></p>
+          <div class="azioni">
+            <a class="btn btn-prenota" href="https://wa.me/393661968868?text=Buongiorno%2C%20sono%20ospite%20di%20Hotel%20Lucea%20e%20vorrei%20prenotare%20il%20tour%20della%20Costiera%20Amalfitana.">Prenota</a>
+            <a class="btn btn-paga" href="https://satispay.me/hotellucea/tour-costiera" rel="noopener">Paga con Satispay</a>
+          </div>
         </div>
       </article>
     </div>
   </section>
 </main>
 
-<section class="sezione-qr" id="pagamenti">
-  <div class="lucea-wrap">
-    <p class="kicker">In reception</p>
-    <h2>Paga con Satispay</h2>
-    <p class="lead">Per i pagamenti in reception — il soggiorno, un extra, un ricordo — inquadra il QR Satispay del negozio. Oppure chiedi di pagare in cassa.</p>
-    <div class="qr-frame">
-      <img src="data:image/png;base64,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" width="630" height="630" alt="QR code Satispay segnaposto per i pagamenti in reception di Hotel Lucea.">
-    </div>
-    <div class="avviso-qr">
-      <strong>Segnaposto – sostituire con QR ufficiale Satispay</strong>
-      <p>Questo codice è un segnaposto: punta all’indirizzo di prova <em>https://satispay.me/hotellucea</em> e non è il QR ufficiale del negozio. Il QR da esporre in reception e da pubblicare su questa pagina si genera dalla dashboard Satispay Business (QR del negozio). I pulsanti «Paga con Satispay» usano link di pagamento altrettanto provvisori: vanno sostituiti con i Payment Link creati nella stessa dashboard.</p>
-    </div>
-  </div>
-</section>
+<div class="blocco-finale">
+  <div class="finale-inner">
+    <section class="sezione-qr" id="pagamenti">
+      <p class="kicker">In reception</p>
+      <h2>Paga con Satispay</h2>
+      <p class="lead">Per i pagamenti in reception — il soggiorno, un extra, un ricordo — inquadra il QR Satispay del negozio. Oppure chiedi di pagare in cassa.</p>
+      <div class="qr-frame">
+        <img src="data:image/png;base64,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" width="630" height="630" alt="QR code Satispay segnaposto per i pagamenti in reception di Hotel Lucea.">
+      </div>
+      <div class="avviso-qr">
+        <strong>Segnaposto – sostituire con QR ufficiale Satispay</strong>
+        <p>Questo codice è un segnaposto: punta all’indirizzo di prova <em>https://satispay.me/hotellucea</em> e non è il QR ufficiale del negozio. Il QR da esporre in reception e da pubblicare su questa pagina si genera dalla dashboard Satispay Business (QR del negozio). I pulsanti «Paga con Satispay» usano link di pagamento altrettanto provvisori: vanno sostituiti con i Payment Link creati nella stessa dashboard.</p>
+      </div>
+    </section>
 
-<section class="lucea-main">
-  <div class="lucea-section" id="contatti" style="padding-top:2.4rem;">
-    <p class="kicker">Siamo qui</p>
-    <h2>Contatti e orari reception</h2>
-    <p>Per qualsiasi richiesta durante il soggiorno, la reception di Hotel Lucea è il tuo riferimento. I dati qui sotto sono segnaposto: vanno sostituiti con e-mail, indirizzo e orari reali prima della pubblicazione.</p>
-    <ul class="contatti">
-      <li>
-        <span class="etichetta">Telefono</span>
-        <span><a href="tel:+393756857330">+39 375 685 7330</a></span>
-      </li>
-      <li>
-        <span class="etichetta">WhatsApp</span>
-        <span><a href="https://wa.me/393661968868">+39 366 196 8868</a></span>
-      </li>
-      <li>
-        <span class="etichetta">E-mail</span>
-        <span><span class="segnaposto">[EMAIL]</span></span>
-      </li>
-      <li>
-        <span class="etichetta">Indirizzo</span>
-        <span><span class="segnaposto">[INDIRIZZO], Napoli</span></span>
-      </li>
-      <li>
-        <span class="etichetta">Reception</span>
-        <span><span class="segnaposto">[ORARI RECEPTION]</span><span class="nota-proposta">Proposta da confermare, ad esempio: tutti i giorni, 07:30–22:00.</span></span>
-      </li>
-    </ul>
-    <p class="fine-print">I prezzi e gli orari di questa pagina sono indicativi e possono variare in alta stagione, nei giorni festivi o in base al numero di partecipanti. La reception conferma sempre l’importo prima del pagamento. I link Satispay e il QR sono segnaposto, da sostituire con quelli ufficiali della dashboard Satispay Business.</p>
+    <section class="sezione-contatti" id="contatti">
+      <div class="lucea-section">
+        <p class="kicker">Siamo qui</p>
+        <h2>Contatti e orari reception</h2>
+        <p>Per qualsiasi richiesta durante il soggiorno, la reception di Hotel Lucea è il tuo riferimento. E-mail, indirizzo e orari qui sotto sono ancora segnaposto, da sostituire con i dati reali prima di considerarli definitivi.</p>
+        <ul class="contatti">
+          <li>
+            <span class="etichetta">Telefono</span>
+            <span><a href="tel:+393756857330">+39 375 685 7330</a></span>
+          </li>
+          <li>
+            <span class="etichetta">WhatsApp</span>
+            <span><a href="https://wa.me/393661968868">+39 366 196 8868</a></span>
+          </li>
+          <li>
+            <span class="etichetta">E-mail</span>
+            <span><span class="segnaposto">[EMAIL]</span></span>
+          </li>
+          <li>
+            <span class="etichetta">Indirizzo</span>
+            <span><span class="segnaposto">[INDIRIZZO], Napoli</span></span>
+          </li>
+          <li>
+            <span class="etichetta">Reception</span>
+            <span><span class="segnaposto">[ORARI RECEPTION]</span><span class="nota-proposta">Proposta da confermare, ad esempio: tutti i giorni, 07:30–22:00.</span></span>
+          </li>
+        </ul>
+        <p class="fine-print">I prezzi e gli orari di questa pagina sono indicativi e possono variare in alta stagione, nei giorni festivi o in base al numero di partecipanti. La reception conferma sempre l’importo prima del pagamento. I link Satispay e il QR sono segnaposto, da sostituire con quelli ufficiali della dashboard Satispay Business.</p>
+      </div>
+    </section>
   </div>
-</section>
+</div>
 
 <footer class="lucea-footer">
   <img class="logo-foot" src="data:image/png;base64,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" width="800" height="126" alt="Hotel Lucea, Napoli. Dove Napoli si accende.">
