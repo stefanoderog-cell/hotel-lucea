@@ -141,13 +141,29 @@ if(/^https?:$/.test(location.protocol)){['CormorantGaramond-SemiBold','Montserra
   </div>
 </section>
 
+<!-- ============ VIDEO DRONE ============ -->
+<section class="section section-night video-sec" id="video" aria-labelledby="video-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow" data-i18n="video.eyebrow">Napoli dall’alto</p>
+      <h2 id="video-title" class="h2 lit" data-i18n="video.title">Benvenuti all’Hotel Lucea, <em>visti dal cielo</em></h2>
+      <p class="lead" data-i18n="video.lead">Un volo con il drone sopra Napoli: la città che ti aspetta appena esci dall’hotel.</p>
+    </header>
+    <figure class="drone reveal">
+      <video class="drone-video" muted loop playsinline controls preload="none" poster="media/video/lucea-video-drone-poster.jpg" width="1280" height="720" aria-label="Video con il drone: Napoli vista dall’alto — Hotel Lucea Napoli" data-i18n-attr="aria-label:video.aria">
+        <source src="media/video/lucea-video-drone-napoli.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
+
 <!-- ============ CAMERE ============ -->
 <section class="section section-alt" id="camere" aria-labelledby="camere-title">
   <div class="wrap">
     <header class="section-head reveal">
       <p class="eyebrow" data-i18n="rooms.eyebrow">Le camere</p>
       <h2 id="camere-title" class="h2 lit" data-i18n="rooms.title">Stanze che <em>si accendono</em> con te</h2>
-      <p class="lead" data-i18n="rooms.lead">Nomi, descrizioni e prezzi sono segnaposto: verranno aggiornati con le tipologie reali.</p>
+      <p class="lead" data-i18n="rooms.lead">Foto reali delle nostre camere: tocca «foto» su ogni scheda per sfogliarle. Superfici e tariffe verranno aggiornate a breve.</p>
     </header>
     <div class="rooms">
       {{ROOMS}}
@@ -189,10 +205,17 @@ if(/^https?:$/.test(location.protocol)){['CormorantGaramond-SemiBold','Montserra
     <header class="section-head reveal">
       <p class="eyebrow" data-i18n="gallery.eyebrow">Galleria</p>
       <h2 id="galleria-title" class="h2 lit" data-i18n="gallery.title">Scorci di <em>luce napoletana</em></h2>
-      <p class="placeholder-note" data-i18n="gallery.note">Illustrazioni segnaposto: sostituiscile con le foto reali dell’hotel (cartella img/).</p>
+      <p class="lead" data-i18n="gallery.note">Camere, sala colazione, roof garden e il panorama su Napoli: tocca una foto per ingrandirla.</p>
     </header>
     <div class="gallery">
       {{GALLERY}}
+    </div>
+    <div class="gallery-all" id="tutte-le-foto">
+      <div class="gal-all-head"><h3 data-i18n="gallery.allTitle">Tutte le foto</h3><p><span>{{NPHOTOS}}</span> <span data-i18n="gallery.allCount">foto reali dell’hotel</span></p></div>
+      <div class="gf" role="group" aria-label="Filtra le foto per categoria" data-i18n-attr="aria-label:gallery.filterAria">{{GFILTERS}}</div>
+      <ul class="g-grid" role="list" id="g-grid">
+      {{GGRID}}</ul>
+      <div class="g-more-wrap"><button type="button" class="btn btn-ghost-dark" id="g-more" hidden><span data-i18n="gallery.more">Mostra tutte le foto</span> <small id="g-more-n"></small></button></div>
     </div>
   </div>
 </section>
@@ -234,10 +257,10 @@ if(/^https?:$/.test(location.protocol)){['CormorantGaramond-SemiBold','Montserra
       <div class="field"><label for="f-room" data-i18n="book.room">Camera preferita</label>
         <select id="f-room" name="room">
           <option value="" data-i18n="book.anyRoom">Nessuna preferenza</option>
-          <option data-i18n="room1.name">Camera Classica</option>
-          <option data-i18n="room2.name">Superior Vista</option>
-          <option data-i18n="room3.name">Junior Suite</option>
-          <option data-i18n="room4.name">Camera Familiare</option>
+          <option data-i18n="room1.name">Camera Matrimoniale</option>
+          <option data-i18n="room2.name">Doppia e Singola</option>
+          <option data-i18n="room3.name">Camera Tripla</option>
+          <option data-i18n="room4.name">Camera Quadrupla</option>
         </select></div>
       <div class="field"><label for="f-name" data-i18n="book.name">Nome e cognome</label><input type="text" id="f-name" name="name" autocomplete="name"></div>
       <div class="field"><label for="f-notes" data-i18n="book.notes">Richieste particolari</label><textarea id="f-notes" name="notes" rows="2"></textarea></div>
@@ -316,6 +339,13 @@ if(/^https?:$/.test(location.protocol)){['CormorantGaramond-SemiBold','Montserra
 </footer>
 
 <a class="wa-float" id="wa-float" href="#prenota" aria-label="Scrivici su WhatsApp" data-i18n-attr="aria-label:waAria">{{WA_ICON}}<span class="wa-tip" data-i18n="waTip">Scrivici su WhatsApp</span></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ingrandita" data-i18n-attr="aria-label:lb.aria" hidden>
+  <button type="button" class="lb-close" aria-label="Chiudi" data-i18n-attr="aria-label:lb.close">&times;</button>
+  <button type="button" class="lb-prev" aria-label="Foto precedente" data-i18n-attr="aria-label:lb.prev">&#8249;</button>
+  <figure class="lb-fig"><img id="lb-img" alt=""><figcaption><span id="lb-cap"></span><small id="lb-count"></small></figcaption></figure>
+  <button type="button" class="lb-next" aria-label="Foto successiva" data-i18n-attr="aria-label:lb.next">&#8250;</button>
+</div>
 
 <noscript><style>.reveal,.reveal-load{opacity:1!important;transform:none!important}</style></noscript>
 <script src="js/config.js"></script>

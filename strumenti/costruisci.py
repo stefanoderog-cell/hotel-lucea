@@ -10,20 +10,53 @@ LOGO = f'''<svg class="logo" viewBox="410 128 380 180" aria-hidden="true" focusa
 
 WA = '<svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3.2 29l6.5-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.1 9.9 10 5.1 16 5.1s10.9 4.8 10.9 10.7S22 26.5 16 26.5zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
 
+# --- foto reali (media/foto = originali, media/anteprime = miniature leggere) ---
+import glob as _g
+CAT = {  # cartella -> filtro galleria
+ '01-camere-matrimoniali':'camere','02-camere-doppie':'camere','03-camere-triple':'camere','04-camere-quadruple':'camere',
+ '05-camere-singole':'camere','07-dettagli-camera':'camere','06-bagni':'bagni','08-spazi-comuni':'comuni','09-spazi-esterni':'esterni'}
+LABEL = [  # prefisso nome file -> (chiave i18n, didascalia italiana)
+ ('lucea-camera-con-balcone','balcone','Camera con balcone'),('lucea-camera-matrimoniale','matrimoniale','Camera matrimoniale'),
+ ('lucea-camera-doppia','doppia','Camera doppia'),('lucea-camera-tripla','tripla','Camera tripla'),('lucea-camera-quadrupla','quadrupla','Camera quadrupla'),
+ ('lucea-camera-singola','singola','Camera singola'),('lucea-dettaglio-camera','dettaglio','Dettaglio della camera'),
+ ('lucea-bagno-accessibile','bagnoacc','Bagno accessibile'),('lucea-bagno','bagno','Bagno'),('lucea-angolo-bar','bar','Angolo bar'),
+ ('lucea-buffet-colazione','buffet','Buffet della colazione'),('lucea-ingresso-esterno','ingrest','Ingresso esterno'),('lucea-ingresso','ingresso','Ingresso'),
+ ('lucea-reception','reception','Reception'),('lucea-roof-garden-dettaglio','roofdet','Roof garden, dettaglio'),('lucea-roof-garden','roof','Roof garden'),
+ ('lucea-sala-colazione','sala','Sala colazione'),('lucea-vista-panoramica','vista','Vista panoramica su Napoli')]
+from PIL import Image as _Im
+PHOTOS = []
+for f in sorted(_g.glob(os.path.join(D,'media/foto/*/*.jpg'))):
+    d, n = f.split(os.sep)[-2], os.path.basename(f)
+    k, lab = next((k,l) for pre,k,l in LABEL if n.startswith(pre))
+    w, h = _Im.open(f).size
+    tw, th = _Im.open(f.replace('media/foto','media/anteprime')).size
+    PHOTOS.append(dict(dir=d, name=n, cat=CAT[d], key=k, label=lab, w=w, h=h, tw=tw, th=th,
+                       full=f'media/foto/{d}/{n}', thumb=f'media/anteprime/{d}/{n}'))
+BY = {p['name']: p for p in PHOTOS}
+def P(n): return BY[n+'.jpg']
 ROOMS = [
- ('room1','camera-classica','Camera Classica','Calda e raccolta, con arredi in legno, lino chiaro e dettagli in ottone: il rifugio ideale dopo una giornata in città.'),
- ('room2','camera-superior','Superior Vista','Più spazio e più luce, pensata per chi ama aprire le finestre e lasciarsi sorprendere da Napoli.'),
- ('room3','camera-junior','Junior Suite','Un piccolo salotto, materiali pregiati e un’atmosfera che si accende al calar della sera.'),
- ('room4','camera-familiare','Camera Familiare','Spazi pensati per viaggiare insieme, con il comfort di una casa napoletana.'),
+ ('room1','Camera Matrimoniale','Letto matrimoniale, lenzuola fresche e tanta luce naturale: disponibile anche con balcone.','2',
+  ['lucea-camera-matrimoniale-02','lucea-camera-matrimoniale-01','lucea-camera-matrimoniale-03','lucea-camera-matrimoniale-04','lucea-camera-matrimoniale-05','lucea-camera-con-balcone-01','lucea-dettaglio-camera-01']),
+ ('room2','Doppia e Singola','Luminose e pratiche, per chi viaggia da solo o in coppia, con tutto il comfort per riposare dopo una giornata in città.','1–2',
+  ['lucea-camera-doppia-01','lucea-camera-singola-01']),
+ ('room3','Camera Tripla','Spazio per tre ospiti, ideale per famiglie e piccoli gruppi di amici.','3',
+  ['lucea-camera-tripla-03','lucea-camera-tripla-01','lucea-camera-tripla-02']),
+ ('room4','Camera Quadrupla','La camera più ampia, pensata per famiglie e gruppi fino a quattro persone.','4',
+  ['lucea-camera-quadrupla-01','lucea-camera-quadrupla-02']),
 ]
+ROOMSET = {}
+for k,_,_,_,ph in ROOMS:
+    for n in ph: ROOMSET.setdefault(n+'.jpg', []).append(k)
 rooms=''
-for i,(k,img,name,desc) in enumerate(ROOMS):
+for i,(k,name,desc,guests,ph) in enumerate(ROOMS):
+    c = P(ph[0])
     rooms += f'''<article class="room glow-card reveal" style="--i:{i}">
-        <div class="room-media"><img src="img/{img}.svg" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="photo-badge" data-i18n="photoBadge">Foto reale in arrivo</span></div>
+        <div class="room-media"><img src="{c['thumb']}" srcset="{c['thumb']} {c['tw']}w, {c['full']} {c['w']}w" sizes="(min-width:1100px) 300px, (min-width:640px) 50vw, 100vw" alt="{name} — Hotel Lucea Napoli" data-i18n-attr="alt:{k}.alt" width="{c['tw']}" height="{c['th']}" loading="lazy" decoding="async">
+          <button type="button" class="room-photos" data-roomset="{k}" data-cover="{c['name']}" aria-label="{name}: guarda le {len(ph)} foto" data-i18n-attr="aria-label:{k}.photosAria"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>{len(ph)}</span> <span data-i18n="rooms.photos">foto</span></button></div>
         <div class="room-body">
           <h3 data-i18n="{k}.name">{name}</h3>
           <p data-i18n="{k}.desc">{desc}</p>
-          <ul class="room-facts" role="list"><li><span data-i18n="rooms.guests">Ospiti</span> —</li><li><span data-i18n="rooms.size">Superficie</span> — m²</li><li><span data-i18n="rooms.view">Vista</span> —</li></ul>
+          <ul class="room-facts" role="list"><li><span data-i18n="rooms.guests">Ospiti</span> {guests}</li><li><span data-i18n="rooms.size">Superficie</span> — m²</li><li><span data-i18n="rooms.view">Vista</span> —</li></ul>
           <div class="room-foot"><p class="price"><span class="price-val">€ —</span> <span class="price-unit" data-i18n="rooms.night">a notte · tariffa da definire</span></p>
           <a class="btn btn-sm btn-ghost-dark" href="#prenota" data-room="{i+1}" data-i18n="rooms.cta">Verifica disponibilità</a></div>
         </div>
@@ -64,16 +97,28 @@ nap=''
 for i,(k,t,d) in enumerate(NAP):
     nap += f'<li class="nap glow-card"><span class="nap-num" aria-hidden="true">{i+1:02d}</span><h3 data-i18n="naples.{k}t">{t}</h3><p data-i18n="naples.{k}d">{d}</p></li>\n      '
 
-GAL = [('galleria-ingresso','g1',"L’ingresso con le lanterne",'wide'),
- ('galleria-camera','g2','Camere luminose',''),
- ('galleria-colazione','g3','Colazione napoletana',''),
- ('galleria-vicoli','g5','I vicoli del centro',''),
- ('galleria-golfo','g4','Il golfo al tramonto','tall'),
- ('galleria-notte','g6','Quando Napoli si accende','wide')]
+GAL = [('lucea-vista-panoramica-02','g1','Il Vesuvio all’orizzonte','wide'),
+ ('lucea-camera-con-balcone-01','g2','Camere luminose',''),
+ ('lucea-sala-colazione-10','g3','La sala colazione',''),
+ ('lucea-buffet-colazione-12','g5','Colazione napoletana',''),
+ ('lucea-roof-garden-01','g4','Il roof garden','tall'),
+ ('lucea-roof-garden-05','g6','Il roof garden su Napoli','wide')]
 gal=''
-for img,k,cap,cls in GAL:
-    gal += f'''<figure class="gal {cls} reveal"><img src="img/{img}.svg"{' style="object-position:50% 15%"' if img=='galleria-ingresso' else ''} alt="{cap} — illustrazione segnaposto" data-i18n-attr="alt:gallery.{k}alt" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span data-i18n="gallery.{k}">{cap}</span><small data-i18n="photoBadge">Foto reale in arrivo</small></figcaption></figure>
+for n,k,cap,cls in GAL:
+    c = P(n)
+    gal += f'''<figure class="gal {cls} reveal"><img src="{c['thumb']}" srcset="{c['thumb']} {c['tw']}w, {c['full']} {c['w']}w" sizes="(min-width:900px) {'66vw' if cls=='wide' else '33vw'}, 100vw" alt="{cap} — Hotel Lucea Napoli" data-i18n-attr="alt:gallery.{k}alt" width="{c['tw']}" height="{c['th']}" loading="lazy" decoding="async"><figcaption><span data-i18n="gallery.{k}">{cap}</span></figcaption><button type="button" class="gal-open" data-open="{c['name']}" aria-label="{cap}: ingrandisci" data-i18n-attr="aria-label:gallery.zoom"></button></figure>
       '''
+
+FILTERS = [('tutte','Tutte'),('camere','Camere'),('bagni','Bagni'),('comuni','Spazi comuni'),('esterni','Esterni e panorama')]
+ORDER = {'camere':0,'bagni':1,'comuni':2,'esterni':3}
+cnt = {f: sum(1 for p in PHOTOS if f=='tutte' or p['cat']==f) for f,_ in FILTERS}
+filters = ''.join(f'<button type="button" class="gf-btn" data-filter="{f}" aria-pressed="{"true" if f=="tutte" else "false"}"><span data-i18n="gallery.f.{f}">{l}</span> <small>{cnt[f]}</small></button>' for f,l in FILTERS)
+grid = ''
+for p in sorted(PHOTOS, key=lambda p:(ORDER[p['cat']], p['dir'], p['name'])):
+    rs = ' '.join(ROOMSET.get(p['name'], []))
+    grid += f'''<li class="g-item" data-cat="{p['cat']}"{f' data-roomset="{rs}"' if rs else ''}><button type="button" class="g-btn" data-full="{p['full']}" data-name="{p['name']}" data-w="{p['w']}" data-h="{p['h']}"><img src="{p['thumb']}" alt="{p['label']} — Hotel Lucea Napoli" data-i18n-attr="alt:gal.{p['key']}" width="{p['tw']}" height="{p['th']}" loading="lazy" decoding="async"><span class="g-cap" data-i18n="gal.{p['key']}">{p['label']}</span></button></li>
+      '''
+print('foto collegate:', len(PHOTOS), cnt)
 
 random.seed(3)
 refl = ''.join(f'<rect class="rf" x="{685-(16+i*12)/2 + random.uniform(-6,6):.0f}" y="{776+i*9}" width="{16+i*12 + random.uniform(-8,8):.0f}" height="3" rx="1.5" fill="#F6D9A0" opacity="{0.7-i*0.05:.2f}"/>' for i in range(13))
@@ -85,7 +130,7 @@ MAP = '''<svg viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect w
 t = open(os.path.join(D,'index.template.html')).read()
 SPRITE = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="logo-clip" clipPathUnits="userSpaceOnUse"><path d="{PROF} L885,0 L315,0 Z"/></clipPath></defs></svg>'
 t = t.replace('<body>\n', '<body>\n'+SPRITE+'\n', 1)
-for k,v in {'LOGO_SMALL':LOGO,'WA_ICON':WA,'ROOMS':rooms,'SERVICES':serv,'NAPLES':nap,'GALLERY':gal,'PROF':PROF,'RAYS':RAYS,'REFLECTION':refl,'MELODIA_SYMBOL':MEL,'MAP_ART':MAP}.items():
+for k,v in {'LOGO_SMALL':LOGO,'WA_ICON':WA,'ROOMS':rooms,'SERVICES':serv,'NAPLES':nap,'GALLERY':gal,'GFILTERS':filters,'GGRID':grid,'NPHOTOS':str(len(PHOTOS)),'PROF':PROF,'RAYS':RAYS,'REFLECTION':refl,'MELODIA_SYMBOL':MEL,'MAP_ART':MAP}.items():
     t = t.replace('{{'+k+'}}', v)
 assert '{{' not in t
 open(os.path.join(D,'index.html'),'w').write(t)

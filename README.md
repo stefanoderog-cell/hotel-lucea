@@ -35,7 +35,7 @@ Apri **`js/config.js`** con un qualsiasi editor di testo e compila i campi tra v
 Finché un campo è vuoto, il sito mostra **[da compilare]** e disattiva i pulsanti collegati (WhatsApp, email, mappa). Appena lo compili, tutto si attiva da solo: pulsante WhatsApp flottante, modulo di prenotazione, link, mappa e dati strutturati per Google (schema.org).
 
 ## 3. Cos'altro va personalizzato
-- **Foto reali**: le immagini in `img/` (`camera-*.svg`, `galleria-*.svg`) sono illustrazioni segnaposto. Sostituiscile con foto vere (JPG/WebP, idealmente 1600×1067 px, < 300 KB) e aggiorna il nome del file in `index.html` (cerca `img/camera-` e `img/galleria-`). Togli poi le etichette "Foto reale in arrivo" (`photo-badge`).
+- **Foto reali**: le 65 foto elaborate sono in `media/foto/<categoria>/` (originali) e `media/anteprime/<categoria>/` (miniature leggere per la pagina); il video del drone è in `media/video/`. Per aggiungere o sostituire foto: copia il JPG nella cartella giusta, crea la miniatura (800 px di lato lungo) in `media/anteprime/` e rilancia `python3 strumenti/costruisci.py`: schede camere, vetrina e galleria con filtri e lightbox si aggiornano da sole. Le vecchie illustrazioni `img/camera-*.svg` e `img/galleria-*.svg` non sono più usate.
 - **Camere**: nomi, descrizioni, ospiti, metri quadri, vista e prezzi (ora `€ —`) in `index.html` (sezione `id="camere"`) e, per l'inglese, in `js/i18n.js` (chiavi `room1…room4`).
 - **Storia dell'hotel**: sezione `id="storia"` (testo segnaposto).
 - **Servizi**: l'elenco è indicativo, conferma quelli reali (sezione `id="servizi"`).
